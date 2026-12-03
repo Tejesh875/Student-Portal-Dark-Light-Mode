@@ -1,0 +1,165 @@
+:root{
+    --primary-color: #4d003d;
+    --bg-color: #f4f7fc;
+    --card-bg: #ffffff;
+    --text-color: #222222;
+    --border-color: #dbe4f0;
+    --shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.dark{
+    --primary-color: #087f9a;
+    --bg-color: #1f2937;
+    --card-bg: #374151;
+    --text-color: #ffffff;
+    --border-color: #4b5563;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.4s;
+}
+
+/* Header */
+
+header{
+    background: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    transition: 0.4s;
+}
+
+header h1{
+    font-size: 28px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover{
+    text-decoration: underline;
+}
+
+/* Theme Button */
+
+button{
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover{
+    opacity: 0.8;
+}
+
+/* Dashboard */
+
+.dashboard{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Cards */
+
+.card{
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+    animation: fadeIn 1s;
+    container-type: inline-size;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
+
+.card h2{
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.card p{
+    line-height: 1.5;
+}
+
+/* :has() Selector */
+
+.dashboard:has(.announcement){
+    background-color: rgba(37,99,235,0.05);
+    border-radius: 10px;
+}
+
+/* Container Query */
+
+@container (max-width:250px){
+    h2{
+        font-size: 16px;
+    }
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width:768px){
+
+    header{
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    nav{
+        margin: 10px 0;
+    }
+
+    .dashboard{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce){
+
+    *{
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
